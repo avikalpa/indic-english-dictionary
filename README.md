@@ -13,18 +13,18 @@ later.
 
 ## An entry
 
-```json
-{"h":"cleave","f":["cleft","clove","cloven","cleaved"],"ipa":{"uk":"kliːv"},"pr":{"bn":"ক্লিভ","hi":"क्लीव"},
- "s":[{"p":"verb","d":"To split something apart with a heavy, sharp blow, or along its natural grain.",
-       "bn":"চিরে ফেলা","hi":"चीरना, फाड़ना", "x":["He cleaved the log with a single swing of the axe."]},
-      {"p":"verb","d":"To stick closely to someone or something, or to stay faithful to it.",
-       "bn":"আঁকড়ে থাকা","hi":"चिपके रहना", "l":["literary"], "x":["She cleaved to her old beliefs."]}],
- "et":{"o":"(split) Old English clēofan; (stick) Old English clifian",
-       "st":"English once had two separate verbs, one for splitting wood and one for sticking fast. Sound changes pushed them together until they were spelled and said alike, leaving one word that means both pulling apart and holding together.",
-       "y":"Old English","u":false}, "...": "..."}
-```
+Every entry has three complete parts, read in order:
 
-Full examples: [`examples/entries.jsonl`](examples/entries.jsonl).
+1. **English**: meanings with examples, a memory hook, the word in action, how to use it, traps, and the story of the
+   word with its Indo-European links to Sanskrit, Bengali and Hindi (deixis shares its root with দিশা / दिशा).
+2. **বাংলা**: the same teaching retold in Bengali for a Bengali reader, with the Bengali equivalent words.
+3. **हिन्दी**: the same in Hindi.
+
+Any part may mix English, Sanskrit, Greek or Latin words where that helps. Bengali and Hindi equivalents are indexed,
+so looking up a Bengali or Hindi word finds the English entries that translate it. More Indic languages can be added
+as further parts (`loc.<language code>`) without changing the English part.
+
+Full example: [`examples/entries.jsonl`](examples/entries.jsonl).
 
 ## How it is made
 

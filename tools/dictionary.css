@@ -15,3 +15,9 @@ p { margin: 0 0 0.35em 0; }
 .hook { font-weight: bold; }
 .indw { margin: 0.4em 0 0.1em 0; }
 a { color: inherit; }
+.lang { font-weight: bold; font-size: 1.25em; margin: 1.6em 0 0.4em 0; padding-top: 0.4em; border-top: 3px solid #000; }
+.eqw { font-size: 1.1em; margin: 0 0 0.2em 0; }
+/* A danda right after an English word would otherwise be drawn with the Latin font, which lacks it. */
+.danda-bn { font-family: "Noto Serif Bengali", "Noto Sans Bengali", "Noto Sans Bengali UI", serif; }
+.danda-hi { font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Noto Sans Devanagari UI", serif; }
+.exi { margin: 0 0 0.2em 1em; padding-left: 0.5em; border-left: 2px solid #999; }

@@ -41,8 +41,12 @@ def check(path, words=None):
         for i, s in enumerate(e["s"]):
             if re.search(r"\b" + re.escape(st), s["d"].lower()):
                 flags.append(f"{h}: sense {i+1} definition uses its own family ({st}-)")
-            if "bn" not in s or "hi" not in s:
-                flags.append(f"{h}: sense {i+1} lacks a Bengali or Hindi equivalent")
+        for lang, L in e.get("loc", {}).items():
+            if len(L["s"]) != len(e["s"]):
+                flags.append(f"{h}: loc.{lang} has {len(L['s'])} senses, English has {len(e['s'])}")
+            for i, s in enumerate(L["s"]):
+                if not s.get("w"):
+                    flags.append(f"{h}: loc.{lang} sense {i+1} has no equivalent word")
         if e["et"].get("u") and not re.search(r"uncertain|unknown|unclear|disput|debat|obscure|perhaps|probably|may |not (been )?(proved|proven|shown|known)|nobody knows|no one knows|theor", e["et"]["st"], re.I):
             flags.append(f"{h}: marked uncertain but the story does not say so")
         q = [k for k in e.get("q", []) if k not in ("y", "et.y")]  # approximate dates are expected

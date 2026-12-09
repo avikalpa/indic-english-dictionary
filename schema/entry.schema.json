@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/avikalpa/indic-english-dictionary/schema/entry.schema.json",
-  "title": "Indic-English Dictionary entry (format 1)",
-  "description": "One headword. Keys are short because they are generated in bulk; the exporters expand them. One entry per line in a batch file (JSON Lines).",
+  "title": "Indic-English Dictionary entry (format 2)",
+  "description": "One headword. The English part (s, m, n, et, ind) is complete on its own; loc holds a full section per Indic language, keyed by ISO 639 code (bn, hi required; others may be added later). Keys are short because entries are generated in bulk; the exporters expand them. One entry per line in a batch file (JSON Lines).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,7 +10,8 @@
     "ipa",
     "s",
     "et",
-    "m"
+    "m",
+    "loc"
   ],
   "properties": {
     "h": {
@@ -37,21 +38,6 @@
         "us": {
           "type": "string",
           "description": "Only when different from uk."
-        }
-      }
-    },
-    "pr": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "How to say it, respelled for Indian readers.",
-      "properties": {
-        "bn": {
-          "type": "string",
-          "description": "Bengali script."
-        },
-        "hi": {
-          "type": "string",
-          "description": "Devanagari."
         }
       }
     },
@@ -105,14 +91,6 @@
             },
             "description": "Labels: formal, informal, literary, dated, archaic, vulgar, offensive, humorous, technical:<field>, Indian English, US, UK, disputed."
           },
-          "bn": {
-            "type": "string",
-            "description": "Bengali equivalent for THIS sense (word or short phrase)."
-          },
-          "hi": {
-            "type": "string",
-            "description": "Hindi equivalent for THIS sense."
-          },
           "syn": {
             "type": "array",
             "maxItems": 4,
@@ -124,14 +102,6 @@
           }
         }
       }
-    },
-    "bn": {
-      "type": "string",
-      "description": "One-line explanation in Bengali of the word as a whole."
-    },
-    "hi": {
-      "type": "string",
-      "description": "One-line explanation in Hindi of the word as a whole."
     },
     "syn": {
       "type": "array",
@@ -238,7 +208,7 @@
         "hook": {
           "type": "string",
           "minLength": 1,
-          "description": "One sentence that makes the word unforgettable, ideally through a Bengali or Sanskrit link or the picture inside the word."
+          "description": "One sentence that makes the word unforgettable: the picture inside it, or its link to a word the reader already knows (Bengali, Hindi, Sanskrit, Greek, Latin)."
         },
         "sc": {
           "type": "string",
@@ -268,6 +238,100 @@
           "description": "One short sentence for the reader to complete or say aloud, with the word used well."
         }
       }
+    },
+    "loc": {
+      "type": "object",
+      "required": [
+        "bn",
+        "hi"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z]{2,3}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pr",
+            "w",
+            "s",
+            "hook",
+            "use"
+          ],
+          "description": "The whole entry retold in this language for a native reader: not a translation of the English text, but the same teaching written naturally. May quote English, Sanskrit, Greek or Latin words where they help.",
+          "properties": {
+            "pr": {
+              "type": "string",
+              "description": "How to say the English word, respelled in this script."
+            },
+            "w": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "The equivalent words in this language, most natural first: real words a speaker would look up (indexed for reverse lookup). Short phrases only when no single word exists."
+            },
+            "s": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "description": "One item per English sense, same order.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "d"
+                ],
+                "properties": {
+                  "w": {
+                    "type": "array",
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "Equivalent words for this sense (indexed)."
+                  },
+                  "d": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The meaning explained in this language."
+                  },
+                  "x": {
+                    "type": "string",
+                    "description": "One example sentence in this language, natural, using the equivalent word."
+                  }
+                }
+              }
+            },
+            "hook": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The memory hook, written for this language's reader."
+            },
+            "sc": {
+              "type": "string",
+              "description": "The word in action, retold or a new scene that suits this reader."
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How to use the English word, explained in this language: when, with what, the common mistake."
+            },
+            "et": {
+              "type": "string",
+              "description": "The story of the word in this language, including the shared root when there is one."
+            },
+            "n": {
+              "type": "string",
+              "description": "A trap specific to speakers of this language (a false friend, a pronunciation habit)."
+            }
+          }
+        }
+      },
+      "description": "Indic-language sections, keyed by ISO 639 code."
     }
   }
 }
