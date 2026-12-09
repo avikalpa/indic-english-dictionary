@@ -9,7 +9,8 @@
     "h",
     "ipa",
     "s",
-    "et"
+    "et",
+    "m"
   ],
   "properties": {
     "h": {
@@ -223,6 +224,50 @@
         "type": "string"
       },
       "description": "Self-flags for the reviewer: fields the writer is unsure of, e.g. \"et\", \"pr.hi\", \"s[2]\". Empty when confident."
+    },
+    "m": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hook",
+        "sc",
+        "use"
+      ],
+      "description": "The mentor: what makes the word stay. Written to the reader as 'you'.",
+      "properties": {
+        "hook": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence that makes the word unforgettable, ideally through a Bengali or Sanskrit link or the picture inside the word."
+        },
+        "sc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The word in action: a short story (3-6 sentences) of a moment where the word was used and did its job. A documented moment only if certain (set real), otherwise a vivid ordinary scene."
+        },
+        "real": {
+          "type": "boolean",
+          "description": "true if sc describes a documented event, person or text; the reviewer checks these."
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to use it, as a mentor would explain: when to reach for it, what it pairs with, its register, the mistake learners make. 2-5 sentences, addressed to 'you'."
+        },
+        "pat": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Common patterns and collocations, e.g. 'spatial deixis', 'a deictic word'."
+        },
+        "try": {
+          "type": "string",
+          "description": "One short sentence for the reader to complete or say aloud, with the word used well."
+        }
+      }
     }
   }
 }

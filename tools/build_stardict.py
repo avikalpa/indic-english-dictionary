@@ -22,65 +22,94 @@ def labels(ls):
     return out
 
 
+def sec(title, body):
+    return f'<div class="h">{title}</div>{body}'
+
+
+def para(text, cls="p"):
+    return f'<p class="{cls}">{text}</p>'
+
+
 def article(e):
-    p = []
+    """One entry as HTML: short, separately headed sections, Bengali first, Hindi gathered at the end."""
+    out = []
     ipa = e["ipa"]
-    pron = f'/{e_(ipa["uk"])}/' + (f' <span class="us">US /{e_(ipa["us"])}/</span>' if ipa.get("us") else "")
-    if e.get("pr"):
-        pron += f' &#160;·&#160; <span class="bn">{e_(e["pr"]["bn"])}</span> &#160;·&#160; {e_(e["pr"]["hi"])}'
-    p.append(f'<div class="pron">{pron}</div>')
+    top = f'/{e_(ipa["uk"])}/'
+    if ipa.get("us"):
+        top += f' &#160;<span class="small">US /{e_(ipa["us"])}/</span>'
+    if e.get("pr", {}).get("bn"):
+        top += f' &#160;·&#160; {e_(e["pr"]["bn"])}'
+    out.append(para(top, "pron"))
     if e.get("f"):
-        p.append(f'<div class="forms">{e_(", ".join(e["f"]))}</div>')
-    if e.get("bn") or e.get("hi"):
-        p.append(f'<div class="gist"><span class="bn">{e_(e.get("bn",""))}</span><br/>{e_(e.get("hi",""))}</div>')
-    p.append('<ol class="senses">')
-    for s in e["s"]:
-        head = f'<span class="pos">{e_(s["p"])}</span>'
+        out.append(para("also " + e_(", ".join(e["f"])), "small"))
+
+    senses = []
+    for n, s in enumerate(e["s"], 1):
         ls = labels(s.get("l"))
-        if ls:
-            head += " " + " ".join(f'<span class="lab">{e_(l)}</span>' for l in ls)
-        li = f'<li>{head} {e_(s["d"])}'
-        eq = []
+        head = f'<b>{n}</b> &#160;<i>{e_(s["p"])}</i>' + (f' &#160;<span class="small">{e_(", ".join(ls))}</span>' if ls else "")
+        block = para(head, "sh") + para(e_(s["d"]), "def")
         if s.get("bn"):
-            eq.append(f'<span class="tag">বাং</span> <span class="bn">{e_(s["bn"])}</span>')
-        if s.get("hi"):
-            eq.append(f'<span class="tag">हि</span> {e_(s["hi"])}')
-        if eq:
-            li += f'<div class="eq">{"<br/>".join(eq)}</div>'
+            block += para(e_(s["bn"]), "bn")
         for x in s.get("x", []):
-            li += f'<div class="ex">{e_(x)}</div>'
-        if s.get("syn") and len(e["s"]) > 1:  # one sense: the word-level list already says it
-            li += f'<div class="syn">≈ {e_(", ".join(s["syn"]))}</div>'
-        p.append(li + "</li>")
-    p.append("</ol>")
-    if e.get("syn") or e.get("ant"):
-        bits = []
-        if e.get("syn") and not (len(e["s"]) > 1 and all(s.get("syn") for s in e["s"])):
-            bits.append(f'<b>Similar</b> {e_(", ".join(e["syn"]))}')
-        if e.get("ant"):
-            bits.append(f'<b>Opposite</b> {e_(", ".join(e["ant"]))}')
-        p.append(f'<div class="syn">{" &#160; ".join(bits)}</div>')
+            block += para(e_(x), "ex")
+        if s.get("syn") and len(e["s"]) > 1:
+            block += para("similar: " + e_(", ".join(s["syn"])), "small")
+        senses.append(f'<div class="sense">{block}</div>')
+    out.append(sec("Meaning · অর্থ", "".join(senses)))
+
+    m = e.get("m", {})
+    if m.get("hook"):
+        out.append(sec("Remember it · মনে রাখো", para(e_(m["hook"]), "hook")))
+    if m.get("sc"):
+        out.append(sec("In action · প্রয়োগে" + (" &#160;<span class='small'>(a true story)</span>" if m.get("real") else ""),
+                       para(e_(m["sc"]))))
+    if m.get("use") or m.get("pat") or m.get("try"):
+        body = para(e_(m["use"])) if m.get("use") else ""
+        if m.get("pat"):
+            body += para("<b>Often:</b> " + " &#160;·&#160; ".join(e_(x) for x in m["pat"]))
+        if m.get("try"):
+            body += para("<b>Say it:</b> <i>" + e_(m["try"]) + "</i>")
+        out.append(sec("How to use it · ব্যবহার", body))
     if e.get("n"):
-        p.append(f'<div class="note"><b>Note</b> {e_(e["n"])}</div>')
+        out.append(sec("Watch out · সাবধান", para(e_(e["n"]))))
+
     et = e["et"]
-    p.append('<div class="sec">Story of the word</div>')
-    p.append(f'<div class="story">{e_(et["st"])}</div>')
+    body = para(e_(et["st"]))
     chain = e_(et["o"])
     if et.get("y"):
-        chain += f' &#160;·&#160; first recorded {e_(et["y"])}'
+        chain += f" &#160;·&#160; first recorded {e_(et['y'])}"
     if et.get("u"):
-        chain += ' &#160;·&#160; <i>origin uncertain</i>'
-    p.append(f'<div class="chain">{chain}</div>')
-    if e.get("ind"):
-        p.append('<div class="sec">Indic connection</div>')
-        kind = {"loan": "from India", "cognate": "shared root", "calque": "translated", "false-friend": "false friend"}
-        for i in e["ind"]:
-            p.append(f'<div class="ind"><span class="lab">{e_(kind.get(i["k"], i["k"]))}</span> '
-                     f'<span class="iw">{e_(i["w"])}</span><br/>{e_(i["t"])}</div>')
+        chain += " &#160;·&#160; <i>origin uncertain</i>"
+    body += para(chain, "small")
+    kind = {"loan": "Came from India", "cognate": "Same ancient root", "calque": "Translated from",
+            "false-friend": "False friend"}
+    for i in e.get("ind", []):
+        body += para(f'<b>{kind.get(i["k"], i["k"])}:</b> {e_(i["w"])}', "indw") + para(e_(i["t"]), "small")
+    out.append(sec("Where it comes from · উৎস", body))
+
+    if e.get("bn"):
+        out.append(sec("বাংলায়", para(e_(e["bn"]), "bn")))
+    hi = []
+    if e.get("hi"):
+        hi.append(para(e_(e["hi"]), "hi"))
+    if e.get("pr", {}).get("hi"):
+        hi.append(para("उच्चारण: " + e_(e["pr"]["hi"]), "hi"))
+    for n, s in enumerate(e["s"], 1):
+        if s.get("hi"):
+            hi.append(para(f"{n}. " + e_(s["hi"]), "hi"))
+    if hi:
+        out.append(sec("हिन्दी में", "".join(hi)))
+
+    tail = []
+    if e.get("syn"):
+        tail.append("<b>Similar:</b> " + e_(", ".join(e["syn"])))
+    if e.get("ant"):
+        tail.append("<b>Opposite:</b> " + e_(", ".join(e["ant"])))
     if e.get("rel"):
-        links = ", ".join(f'<a href="bword://{e_(r)}">{e_(r)}</a>' for r in e["rel"])
-        p.append(f'<div class="rel"><b>See also</b> {links}</div>')
-    return "".join(p)
+        tail.append("<b>See also:</b> " + ", ".join(f'<a href="bword://{e_(r)}">{e_(r)}</a>' for r in e["rel"]))
+    if tail:
+        out.append(sec("Related words", "".join(para(x) for x in tail)))
+    return "".join(out)
 
 
 def build(out, batches):

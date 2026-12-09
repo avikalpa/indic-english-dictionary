@@ -1,21 +1,17 @@
-/* Kept to the CSS subset that MuPDF (KOReader) and GoldenDict both render; tuned for e-ink: weight and
-   spacing carry structure, never colour alone. */
-.pron { margin: 0 0 0.3em 0; }
-.us { font-size: 0.9em; }
-.forms { font-size: 0.9em; font-style: italic; margin-bottom: 0.3em; }
-.gist { margin: 0.2em 0 0.5em 0; padding-left: 0.6em; border-left: 2px solid #888; }
-.senses { margin: 0.3em 0 0.4em 0; padding-left: 1.4em; }
-.senses li { margin-bottom: 0.55em; }
-.pos { font-style: italic; font-weight: bold; }
-.lab { font-size: 0.8em; font-variant: small-caps; border: 1px solid #888; padding: 0 0.25em; }
-.eq { margin-top: 0.2em; }
-.tag { font-size: 0.75em; font-weight: bold; }
-.ex { font-style: italic; margin-top: 0.15em; padding-left: 0.8em; }
-.syn { margin: 0.3em 0; font-size: 0.95em; }
-.note { margin: 0.5em 0; padding: 0.3em 0.5em; border: 1px solid #888; }
-.sec { font-weight: bold; font-variant: small-caps; margin: 0.8em 0 0.2em 0; border-bottom: 1px solid #888; }
-.story { margin-bottom: 0.3em; }
-.chain { font-size: 0.85em; }
-.ind { margin: 0.3em 0; }
-.iw { font-weight: bold; }
-.rel { margin-top: 0.6em; font-size: 0.95em; }
+/* Written for a small pop-up on e-ink (KOReader, via MuPDF) and for GoldenDict. Only the CSS subset MuPDF renders.
+   Structure comes from headings, rules and space, never from colour; paragraphs stay short. */
+body { line-height: 1.35; }
+p { margin: 0 0 0.35em 0; }
+.h { font-weight: bold; font-size: 0.82em; letter-spacing: 0.04em; margin: 1.0em 0 0.35em 0;
+     padding-top: 0.3em; border-top: 1px solid #555; }
+.pron { margin-bottom: 0.2em; }
+.small { font-size: 0.85em; }
+.sense { margin: 0 0 0.7em 0; }
+.sh { margin: 0 0 0.1em 0; }
+.def { margin: 0 0 0.2em 0; }
+.bn { margin: 0 0 0.25em 0; }
+.hi { margin: 0 0 0.25em 0; }
+.ex { font-style: italic; margin: 0 0 0.2em 1em; }
+.hook { font-weight: bold; }
+.indw { margin: 0.4em 0 0.1em 0; }
+a { color: inherit; }
