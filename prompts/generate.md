@@ -19,7 +19,7 @@ in the order given, no prose, no code fences, no blank lines.
   do not know or dispute where the word comes from, never merely because the date is approximate}`.
 - `ind` up to 4 real Indic links: `{"k": "loan|cognate|calque|false-friend", "w": "word in script (romanised)",
   "t": one line}`. Only words that came INTO English from an Indic language (or through one), true cognates,
-  calques and false friends. Not English words borrowed into Hindi or Bengali. Usually empty.
+  calques and false friends. Not English words borrowed into Hindi or Bengali. See rule 7 for cognates.
 - `rel` up to 8 related English words. `q` list the keys you are unsure of; empty if none.
 
 ## Rules
@@ -32,6 +32,17 @@ in the order given, no prose, no code fences, no blank lines.
 5. Short words with one plain meaning get short entries. Spend words where a learner needs them.
 6. Approximate dates are normal and need no flag. If unsure of anything else, still write your best answer and list the key in `q`. Never invent a source, date or link with
    confidence.
+7. Indo-European roots. Words that reach English from Greek, Latin, Old English or other Germanic and Celtic
+   languages often share a Proto-Indo-European root with Sanskrit, and through it with a living Bengali or Hindi
+   word. When the cognate is accepted in standard etymological scholarship, add an `ind` item of kind `cognate`:
+   `w` gives the Sanskrit root or word and, if one exists, the everyday Bengali/Hindi descendant
+   ("दिश् diś → দিশা / दिशा dishā"); `t` names the shared root with its meaning (PIE *deyḱ- 'to point, show') and
+   says what the two words still have in common. If the link makes the word easier to remember, add one sentence
+   about it to the story.
+   Good links: name ~ नाम; new ~ नव; door ~ द्वार; mother ~ मातृ; know ~ ज्ञा → জ্ঞান/ज्ञान; deixis ~ दिश् → দিশা.
+   Not links: words that only sound alike. English "god" is not related to देव (devá); Latin deus is.
+   A word from Arabic, Chinese, Nahuatl or another non-Indo-European source has no such cognate; do not force
+   one. If the link is debated, leave it out, or include it and add `ind` to `q`.
 
 ## Example (one line)
 {{EXAMPLE}}
