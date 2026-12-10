@@ -6,3 +6,4 @@ build/
 __pycache__/
 *.usage.jsonl
 batches/*.lock
+batches/*.raw.txt

@@ -136,7 +136,16 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
             try:
                 e = json.loads(l)
             except json.JSONDecodeError:
-                continue
+                # The drafter sometimes closes an entry with a brace too many or tacks a stray key on the end.
+                # Read the first complete object and ignore the rest; the schema check below still applies.
+                try:
+                    e, _ = json.JSONDecoder().raw_decode(l.strip())
+                except json.JSONDecodeError as x:
+                    with out_path.with_suffix(".rejects.jsonl").open("a", encoding="utf8") as f:
+                        f.write(json.dumps({"h": None, "model": model, "errors": [f"not JSON: {x}"[:150]]}) + "\n")
+                    continue
+                if not isinstance(e, dict):
+                    continue
             if e.get("h") not in chunk or e["h"] in {g["h"] for g in good}:
                 continue
             errs = [f"{'/'.join(map(str, x.path))}: {x.message[:100]}" for x in V.iter_errors(repair(e))]
@@ -149,6 +158,9 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
             for e in good:
                 f.write(json.dumps(e, ensure_ascii=False, separators=(",", ":")) + "\n")
         got = {e["h"] for e in good}
+        if len(got) < len(chunk):  # keep the raw reply, to see why words went missing without a schema error
+            with out_path.with_suffix(".raw.txt").open("a", encoding="utf8") as f:
+                f.write(f"=== {chunk} {time.strftime('%Y-%m-%d %H:%M:%S')}\n{text[-3000:]}\n")
         for w in chunk:
             if w in got:
                 continue
