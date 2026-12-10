@@ -17,6 +17,9 @@ import jsonschema
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / "prompts/generate.md").read_text()
 EXAMPLE = (ROOT / "examples/entries.jsonl").read_text().splitlines()[0]
+# The instructions are identical for every call, so they go in the system prompt, where the prompt cache can reuse
+# them across calls; only the headwords travel in the message.
+SYSTEM = TEMPLATE.replace("{{EXAMPLE}}", EXAMPLE).replace("{{WORDS}}", "(listed in the message)")
 V = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/entry.schema.json").read_text()))
 
 
@@ -59,7 +62,7 @@ def run_once(prompt, model, effort):
         # project settings only: the user's global memory files would otherwise ride along on every call
         r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort, "--output-format", "json",
                             "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
-                            "--system-prompt", "You write dictionary entries as JSON Lines."],
+                            "--system-prompt", SYSTEM],
                            input=prompt, capture_output=True, text=True, cwd="/tmp")
         try:
             res = json.loads(r.stdout)
@@ -74,7 +77,7 @@ def run_once(prompt, model, effort):
     out = pathlib.Path(tempfile.mkdtemp()) / "last.txt"
     r = subprocess.run([str(CODEX), "exec", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
                         "-m", model, "-c", f'model_reasoning_effort="{effort}"', "--output-last-message", str(out),
-                        prompt + "\n\nReply with only the JSON Lines, one entry per line, nothing else."],
+                        SYSTEM + "\n\n" + prompt + "\n\nReply with only the JSON Lines, nothing else."],
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, cwd=out.parent)
     m = re.search(r"tokens used\s*([\d,]+)", r.stdout + r.stderr)
     text = out.read_text(encoding="utf8") if out.exists() else ""
@@ -84,6 +87,19 @@ def run_once(prompt, model, effort):
     return text, {"tokens": int(m.group(1).replace(",", "")) if m else None}
 
 
+def until_reset(msg):
+    """Seconds until the reset time in a usage-limit message such as "resets 7:30pm", plus a minute."""
+    m = re.search(r"resets (\d{1,2})(?::(\d\d))?\s*(am|pm)", msg, re.I)
+    if not m:
+        return None
+    h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+    now = time.localtime()
+    target = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, h, int(m.group(2) or 0), 0, 0, 0, -1))
+    if target <= time.time() - 3600:  # an early-morning reset named late in the evening is tomorrow's
+        target += 86400
+    return max(int(target - time.time()), 0) + 60
+
+
 def call(prompt, model, effort, log=print):
     """One call, waiting out failures (2 min, doubling, at most 30 min a wait)."""
     wait = 120
@@ -91,6 +107,12 @@ def call(prompt, model, effort, log=print):
         text, info = run_once(prompt, model, effort)
         if text is not None:
             return text, info
+        secs = until_reset(str(info))
+        if secs:  # a usage limit names its reset time: sleep until just after it, then carry on
+            log(f"usage limit, sleeping {secs}s until the reset: {str(info).strip()}")
+            time.sleep(secs)
+            wait = 120
+            continue
         log(f"call failed, retrying in {wait}s: {str(info).strip()}")
         time.sleep(wait)
         wait = min(wait * 2, 1800)
@@ -104,7 +126,7 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
     tries = {}
     while todo:
         chunk, todo = todo[:per], todo[per:]
-        prompt = TEMPLATE.replace("{{EXAMPLE}}", EXAMPLE).replace("{{WORDS}}", "\n".join(chunk))
+        prompt = "Write the entries, one JSON line each, for these headwords:\n" + "\n".join(chunk)
         t = time.time()
         text, info = call(prompt, model, effort, log)
         good = []
