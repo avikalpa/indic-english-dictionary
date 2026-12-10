@@ -22,7 +22,7 @@ def stem(w):
 
 
 def check(path, words=None):
-    bad, flags, seen = 0, [], []
+    bad, flags, seen, flagged = 0, [], [], 0
     for n, line in enumerate(open(path, encoding="utf8"), 1):
         line = line.strip()
         if not line:
@@ -49,9 +49,10 @@ def check(path, words=None):
                     flags.append(f"{h}: loc.{lang} sense {i+1} has no equivalent word")
         if e["et"].get("u") and not re.search(r"uncertain|unknown|unclear|disput|debat|obscure|perhaps|probably|may |not (been )?(proved|proven|shown|known)|nobody knows|no one knows|theor", e["et"]["st"], re.I):
             flags.append(f"{h}: marked uncertain but the story does not say so")
-        q = [k for k in e.get("q", []) if k not in ("y", "et.y")]  # approximate dates are expected
-        if q:
-            flags.append(f"{h}: self-flagged {', '.join(q)}")
+        for f in e.get("q", []):
+            flags.append(f"{h}: self-flag {f['k']}: {f['why']}")
+        if e.get("q"):
+            flagged += 1
     if words:
         want = [w.strip() for w in open(words, encoding="utf8") if w.strip()]
         missing = [w for w in want if w not in seen]
@@ -59,6 +60,8 @@ def check(path, words=None):
             print(f"{path}: missing {len(missing)}: {', '.join(missing[:20])}"); bad += len(missing)
     for f in flags:
         print(f"{path}: flag: {f}")
+    if seen and flagged / len(seen) > 0.25:
+        print(f"{path}: warning: {flagged} of {len(seen)} entries self-flagged; flags should be rare")
     print(f"{path}: {len(seen)} valid, {bad} invalid or missing, {len(flags)} flags")
     return bad
 

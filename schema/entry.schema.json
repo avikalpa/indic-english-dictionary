@@ -190,10 +190,29 @@
     },
     "q": {
       "type": "array",
+      "maxItems": 2,
       "items": {
-        "type": "string"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "k",
+          "why"
+        ],
+        "properties": {
+          "k": {
+            "type": "string",
+            "pattern": "^[a-z]+(\\.[a-z]+|\\[[0-9]+\\])*$",
+            "description": "the key in doubt, e.g. \"et.y\", \"loc.bn.w\", \"s[2]\""
+          },
+          "why": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 160,
+            "description": "the specific doubt and what a reviewer should check"
+          }
+        }
       },
-      "description": "Self-flags for the reviewer: fields the writer is unsure of, e.g. \"et\", \"pr.hi\", \"s[2]\". Empty when confident."
+      "description": "Self-audit flags for the reviewer. At most two, each a specific, checkable doubt. Empty for most entries. A reviewer removes a flag once it has checked and, if needed, fixed the field."
     },
     "m": {
       "type": "object",

@@ -1,3 +1,7 @@
-*.usage.jsonl
-__pycache__/
+batches/*.failed
+batches/*.log
+batches/*.rejects.jsonl
+batches/*.usage.jsonl
 build/
+__pycache__/
+*.usage.jsonl

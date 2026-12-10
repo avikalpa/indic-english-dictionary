@@ -29,7 +29,7 @@ the order given, no prose, no code fences, no blank lines.
 - `ind` up to 4 real Indic links `{"k": "loan|cognate|calque|false-friend", "w": "word in script (romanised)",
   "t": one line}`: words that came INTO English from an Indic language, true cognates, calques, false friends. Not
   English words borrowed into Hindi or Bengali.
-- `rel` up to 8 related English words. `q` keys you are unsure of; empty if none.
+- `rel` up to 8 related English words. `q` self-audit flags (rule 7); usually `[]`.
 
 ## The Indic parts: `loc.bn` (Bengali) and `loc.hi` (Hindi)
 Each is the whole entry **retold** for a native reader of that language, the way a good teacher from Kolkata or from
@@ -57,8 +57,14 @@ standard Hindi). Mix in the English word, and Sanskrit, Greek or Latin words, wh
    that only sound alike (English "god" is not related to দেব/देव; Latin deus is). Non-Indo-European words get none.
    Debated links: leave out, or include and add `ind` to `q`.
 5. The entry is read in a small box. Every paragraph short and plain; one idea per sentence.
-6. Approximate dates are normal and need no flag. If unsure of anything else, still write your best answer and list
-   the key in `q`. Never invent a source, date or link with confidence.
+6. Never invent a source, date, quotation or link with confidence. When unsure, write your best answer and either
+   say so in the text ("probably", "the record is unclear") or flag it (rule 7).
+7. Self-audit before you finish each entry: reread it and fix what you can yourself. Then flag in `q` only a doubt
+   you could not settle and a reviewer could check: `{"k": key, "why": what exactly is doubtful and what to check}`,
+   e.g. `{"k": "et.y", "why": "first use given as 1620s; some sources say 1570s"}` or `{"k": "loc.bn.w",
+   "why": "অপ্রতিভ may be too literary for the everyday sense"}`. At most two flags; most entries need none.
+   Never flag routinely: approximate dates, translations that are fine but imperfect, a general wish for review, or
+   a doubt you can fix by rewriting. A flag costs a reviewer's time, so each one must be worth it.
 
 ## Example (one line)
 {{EXAMPLE}}

@@ -18,7 +18,8 @@ up because it stopped them. Every entry is written for that moment: understand t
 - Prefer the word an educated speaker actually uses. Give the everyday word first and a formal (tatsama) word after a
   slash when both are common: e.g. বই / গ্রন্থ.
 - If no single word exists, write a short phrase. Never transliterate the English word as the "translation".
-- The one-line `bn` and `hi` explanations are written in that language, not translated word by word from English.
+- The Bengali and Hindi parts (`loc.bn`, `loc.hi`) retell the whole entry for that reader, as a good teacher would,
+  not translated sentence by sentence from English.
 - Pronunciation (`pr`) respells the English sound in Bengali and Devanagari script, stressed syllable where clear;
   it is a reading aid, not a phonetic transcription.
 
@@ -34,5 +35,8 @@ up because it stopped them. Every entry is written for that moment: understand t
   Indo-European cognates (father ~ पितृ, name ~ नाम), and genuine false friends. No speculative links. Usually empty.
 
 ## Honesty
-- When unsure of a field, still write the best answer and list the field in `q`. A flagged doubt is useful; a
-  confident invention is the worst outcome.
+- When unsure of a field, still write the best answer. A confident invention is the worst outcome.
+- `q` holds at most two self-audit flags, each `{"k": key, "why": specific, checkable doubt}`. Most entries have none.
+  Flags are not a hedge: a writer that flags routinely moves its work onto the reviewer. The validator reports the
+  share of flagged entries per batch and warns above one in four. A reviewer deletes a flag once it has checked the
+  field, fixing it if needed.
