@@ -1,15 +1,42 @@
 # Indic-English Dictionary
 
-An open English dictionary written for readers whose first language is Bengali or Hindi.
+**Look a word up on your e-reader and get it in plain English, বাংলা and हिन्दी, sense by sense, with a story
+that makes it stick.**
 
-Each entry gives plain English definitions that never explain a word with its own family, Bengali and Hindi
-equivalents **for each sense** (so a word with two opposite meanings gets two different translations), the
-pronunciation in IPA and respelled in Bengali and Devanagari script, examples, a usage note where there is a trap,
-and the word's history told as a short story you can remember. Where a word has a real Indic connection (a loan from
-Hindi or Sanskrit, a deep cognate, a false friend), the entry says so.
+Lookups break the flow of reading. English-only dictionaries go in circles (*pedagogical: relating to pedagogy*).
+Bilingual ones hand you five Bengali or Hindi words without saying which sense fits the sentence in front of you,
+or simply transliterate the English.
 
-The dictionary is built for e-readers and desktop lookup: StarDict for KOReader and GoldenDict first, other formats
-later.
+This is an open, offline English dictionary for readers whose first language is Bengali or Hindi, built for
+KOReader, Kobo and GoldenDict. Each entry gives plain English definitions that never explain a word with its own
+family, Bengali and Hindi equivalents **for each sense** (a word with two opposite meanings gets two different
+translations), the pronunciation in IPA and respelled in Bengali and Devanagari, examples, a usage note where there
+is a trap, and the word's history told as a short story. Where a word has a real Indic connection (a loan, a deep
+cognate, a false friend), the entry says so.
+
+## What a lookup shows
+
+Abridged from the real entry in [`examples/entries.jsonl`](examples/entries.jsonl):
+
+> **pedagogical** /ˌpɛdəˈɡɒdʒɪkl/ *adjective*
+>
+> 1. Connected with teaching and how it is done: the methods, aims and theory of helping people learn.
+>    *The school is trying new pedagogical methods in its science classes.*
+> 2. *(disapproving)* Behaving like a teacher who lectures or corrects people when it is not wanted.
+>    *His pedagogical tone annoyed the other guests.*
+>
+> **The story.** In ancient Athens a *paidagōgós* was not a teacher at all: he was a household slave who walked a
+> boy to school, carried his things and kept an eye on his behaviour. Over centuries the escort became the teacher,
+> and the word moved with him.
+>
+> **Indic link.** Greek *agōgós* "leader" and Sanskrit **अज् aj** "to drive" share the root *\*h₂eǵ-*.
+>
+> **বাংলা** পেডাগজিকাল · 1. শিক্ষণপদ্ধতিগত, শিক্ষাদান-সংক্রান্ত · 2. জ্ঞান-দেওয়া, মাস্টারি-সুলভ (নিন্দার্থে)
+>
+> **हिन्दी** पेडागॉजिकल · 1. शिक्षणशास्त्रीय, शिक्षण-संबंधी · 2. उपदेशात्मक (नकारात्मक अर्थ में)
+
+The full entry also carries a memory hook, a scene, usage patterns and the whole teaching retold in Bengali and in
+Hindi.
 
 ## An entry
 
@@ -25,6 +52,24 @@ so looking up a Bengali or Hindi word finds the English entries that translate i
 as further parts (`loc.<language code>`) without changing the English part.
 
 Full example: [`examples/entries.jsonl`](examples/entries.jsonl).
+
+## Using it on KOReader, Kobo and GoldenDict
+
+```sh
+python3 tools/build_stardict.py build batches/*.jsonl         # writes build/indic-english.{ifo,idx,dict,syn,css}
+tools/install.sh build --goldendict ~/dict/indic-english      # GoldenDict: then Rescan
+tools/install.sh build --koreader kobo                        # an e-reader reachable over SSH
+```
+
+KOReader keeps StarDict folders in `.adds/koreader/data/dict/` on a Kobo; the installer copies there, checks the
+copy by SHA-256 and only then replaces the old one, because overwriting files on an e-reader's FAT partition over a
+flaky link can leave them empty. Over USB, copy the `build/` files into `.adds/koreader/data/dict/indic-english/`.
+
+## Status
+
+Early. The headword list is 29,633 English lemmas in frequency order; the first target is the most common third
+of it. Entries are machine-drafted and validated, and batch review has not started yet, so treat what is in
+`batches/` as drafts.
 
 ## How it is made
 
