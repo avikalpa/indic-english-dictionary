@@ -160,7 +160,7 @@ def build(out, batches):
     entries = {}
     for b in batches:
         for l in open(b, encoding="utf8"):
-            if l.strip():
+            if l.endswith("\n") and l.startswith("{"):  # a line still being written has no newline yet
                 e = json.loads(l)
                 entries[e["h"]] = e
     words = sorted(entries, key=lambda w: (w.encode("utf8").lower(), w.encode("utf8")))
