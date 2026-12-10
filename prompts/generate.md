@@ -57,7 +57,8 @@ standard Hindi). Mix in the English word, and Sanskrit, Greek or Latin words, wh
    that only sound alike (English "god" is not related to দেব/देव; Latin deus is). Non-Indo-European words get none.
    Debated links: leave out, or include and add `ind` to `q`.
 5. The entry is read in a small box. Every paragraph short and plain; one idea per sentence.
-6. Never invent a source, date, quotation or link with confidence. When unsure, write your best answer and either
+6. Never invent a source, date, quotation or link with confidence. Do not cite, link or quote other dictionaries
+   or websites; write in your own words. When unsure, write your best answer and either
    say so in the text ("probably", "the record is unclear") or flag it (rule 7).
 7. Self-audit before you finish each entry: reread it and fix what you can yourself. Then flag in `q` only a doubt
    you could not settle and a reviewer could check: `{"k": key, "why": what exactly is doubtful and what to check}`,

@@ -5,3 +5,4 @@ batches/*.usage.jsonl
 build/
 __pycache__/
 *.usage.jsonl
+batches/*.lock

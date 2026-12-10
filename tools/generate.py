@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Draft entries for a word list with the Claude Code CLI, a few headwords per call.
 
-Usage: generate.py WORDS.txt OUT.jsonl [--model claude-haiku-5-5] [--effort medium] [--per-call 3]
+Usage: generate.py WORDS.txt OUT.jsonl [--model claude-haiku-5-5|gpt-6.1-terra] [--effort medium] [--per-call 3]
+                   [--pause SECONDS]
+
+A model name starting with "claude" runs through the Claude Code CLI, anything else through the Codex CLI.
+--pause waits after each call, to keep a run inside a share of a plan's usage window.
 
 Appends schema-valid entries to OUT.jsonl and skips headwords already there, so a run can be stopped and restarted.
 A headword that fails twice is written to OUT.failed and left for a later run. Usage per call goes to
 OUT.usage.jsonl. A failed call (a usage limit, a network error) is retried after a growing pause, never dropped.
 """
-import json, pathlib, re, subprocess, sys, time
+import json, pathlib, re, shutil, subprocess, sys, tempfile, time
 import jsonschema
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -46,26 +50,53 @@ def headwords(path):
     return out
 
 
-def call(prompt, model, effort, log=print):
-    """One CLI call. Returns the parsed result, waiting out failures (2 min, doubling, at most 30 min a wait)."""
-    wait = 120
-    while True:
+CODEX = pathlib.Path.home() / ".ygg/ynpm/bin/codex"
+
+
+def run_once(prompt, model, effort):
+    """One drafting call. Returns (text, usage record) or (None, reason)."""
+    if model.startswith("claude"):
+        # project settings only: the user's global memory files would otherwise ride along on every call
         r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort, "--output-format", "json",
-                            "--tools", "", "--system-prompt", "You write dictionary entries as JSON Lines."],
+                            "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
+                            "--system-prompt", "You write dictionary entries as JSON Lines."],
                            input=prompt, capture_output=True, text=True, cwd="/tmp")
         try:
             res = json.loads(r.stdout)
-            if not res.get("is_error") and res.get("result"):
-                return res
-            why = str(res.get("result") or res.get("subtype"))[:200]
         except json.JSONDecodeError:
-            why = (r.stderr or r.stdout)[-200:]
-        log(f"call failed, retrying in {wait}s: {why.strip()}")
+            return None, (r.stderr or r.stdout)[-200:]
+        if res.get("is_error") or not res.get("result"):
+            return None, str(res.get("result") or res.get("subtype"))[:200]
+        u = res.get("usage", {})
+        return res["result"], {"in": u.get("input_tokens"), "cache_read": u.get("cache_read_input_tokens"),
+                               "cache_write": u.get("cache_creation_input_tokens"), "out": u.get("output_tokens"),
+                               "cost_usd": res.get("total_cost_usd")}
+    out = pathlib.Path(tempfile.mkdtemp()) / "last.txt"
+    r = subprocess.run([str(CODEX), "exec", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
+                        "-m", model, "-c", f'model_reasoning_effort="{effort}"', "--output-last-message", str(out),
+                        prompt + "\n\nReply with only the JSON Lines, one entry per line, nothing else."],
+                       stdin=subprocess.DEVNULL, capture_output=True, text=True, cwd=out.parent)
+    m = re.search(r"tokens used\s*([\d,]+)", r.stdout + r.stderr)
+    text = out.read_text(encoding="utf8") if out.exists() else ""
+    shutil.rmtree(out.parent, ignore_errors=True)
+    if r.returncode or not text.strip():
+        return None, (r.stderr or r.stdout)[-200:]
+    return text, {"tokens": int(m.group(1).replace(",", "")) if m else None}
+
+
+def call(prompt, model, effort, log=print):
+    """One call, waiting out failures (2 min, doubling, at most 30 min a wait)."""
+    wait = 120
+    while True:
+        text, info = run_once(prompt, model, effort)
+        if text is not None:
+            return text, info
+        log(f"call failed, retrying in {wait}s: {str(info).strip()}")
         time.sleep(wait)
         wait = min(wait * 2, 1800)
 
 
-def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print):
+def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print, pause=0):
     out_path = pathlib.Path(out_path)
     failed_path = out_path.with_suffix(".failed")
     done = headwords(out_path) | {w for w in (failed_path.read_text().split() if failed_path.exists() else [])}
@@ -75,9 +106,9 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
         chunk, todo = todo[:per], todo[per:]
         prompt = TEMPLATE.replace("{{EXAMPLE}}", EXAMPLE).replace("{{WORDS}}", "\n".join(chunk))
         t = time.time()
-        res = call(prompt, model, effort, log)
+        text, info = call(prompt, model, effort, log)
         good = []
-        for l in res["result"].splitlines():  # keep only schema-valid entries for the words we asked for
+        for l in text.splitlines():  # keep only schema-valid entries for the words we asked for
             if not l.strip().startswith("{"):
                 continue
             try:
@@ -89,7 +120,7 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
             errs = [f"{'/'.join(map(str, x.path))}: {x.message[:100]}" for x in V.iter_errors(repair(e))]
             if errs:  # kept for diagnosing what the drafter gets wrong; the word is redrafted
                 with out_path.with_suffix(".rejects.jsonl").open("a", encoding="utf8") as f:
-                    f.write(json.dumps({"h": e["h"], "errors": errs[:5]}, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({"h": e["h"], "model": model, "errors": errs[:5]}, ensure_ascii=False) + "\n")
                 continue
             good.append(e)
         with out_path.open("a", encoding="utf8") as f:
@@ -105,14 +136,12 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
             else:
                 with failed_path.open("a") as f:
                     f.write(w + "\n")
-        u = res.get("usage", {})
         rec = {"words": chunk, "written": len(good), "secs": round(time.time() - t), "model": model, "effort": effort,
-               "in": u.get("input_tokens"), "cache_read": u.get("cache_read_input_tokens"),
-               "cache_write": u.get("cache_creation_input_tokens"), "out": u.get("output_tokens"),
-               "cost_usd": res.get("total_cost_usd")}
+               **info}
         with out_path.with_suffix(".usage.jsonl").open("a") as f:
             f.write(json.dumps(rec) + "\n")
         log(json.dumps(rec))
+        time.sleep(pause)
 
 
 if __name__ == "__main__":
@@ -120,4 +149,4 @@ if __name__ == "__main__":
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     ws = [w.strip() for w in pathlib.Path(a[0]).read_text().splitlines() if w.strip()]
     generate(ws, a[1], opt("--model", "claude-haiku-5-5"), opt("--effort", "medium"), int(opt("--per-call", "3")),
-             log=lambda m: print(m, flush=True))
+             log=lambda m: print(m, flush=True), pause=int(opt("--pause", "0")))
