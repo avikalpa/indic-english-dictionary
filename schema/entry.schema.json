@@ -207,7 +207,7 @@
           "why": {
             "type": "string",
             "minLength": 15,
-            "maxLength": 160,
+            "maxLength": 240,
             "description": "the specific doubt and what a reviewer should check"
           }
         }

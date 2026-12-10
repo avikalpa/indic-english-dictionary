@@ -7,13 +7,33 @@ Appends schema-valid entries to OUT.jsonl and skips headwords already there, so 
 A headword that fails twice is written to OUT.failed and left for a later run. Usage per call goes to
 OUT.usage.jsonl. A failed call (a usage limit, a network error) is retried after a growing pause, never dropped.
 """
-import json, pathlib, subprocess, sys, time
+import json, pathlib, re, subprocess, sys, time
 import jsonschema
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / "prompts/generate.md").read_text()
 EXAMPLE = (ROOT / "examples/entries.jsonl").read_text().splitlines()[0]
 V = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/entry.schema.json").read_text()))
+
+
+def repair(e):
+    """Fix the two harmless overruns the drafter makes on words with many senses: a list longer than the schema
+    allows (lists are ordered most useful first, so the tail is cut) and a stray key the schema does not know.
+    Anything else is left for the validator to reject."""
+    for _ in range(5):
+        errs = list(V.iter_errors(e))
+        fixed = False
+        for x in errs:
+            parent = x.instance
+            if x.validator == "maxItems" and isinstance(parent, list):
+                del parent[x.validator_value:]; fixed = True
+            elif x.validator == "additionalProperties" and isinstance(parent, dict):
+                for k in [k for k in parent if k not in x.schema.get("properties", {})
+                          and not any(re.match(pp, k) for pp in x.schema.get("patternProperties", {}))]:
+                    del parent[k]; fixed = True
+        if not fixed:
+            break
+    return e
 
 
 def headwords(path):
@@ -66,7 +86,7 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
                 continue
             if e.get("h") not in chunk or e["h"] in {g["h"] for g in good}:
                 continue
-            errs = [f"{'/'.join(map(str, x.path))}: {x.message[:100]}" for x in V.iter_errors(e)]
+            errs = [f"{'/'.join(map(str, x.path))}: {x.message[:100]}" for x in V.iter_errors(repair(e))]
             if errs:  # kept for diagnosing what the drafter gets wrong; the word is redrafted
                 with out_path.with_suffix(".rejects.jsonl").open("a", encoding="utf8") as f:
                     f.write(json.dumps({"h": e["h"], "errors": errs[:5]}, ensure_ascii=False) + "\n")
