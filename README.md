@@ -61,6 +61,12 @@ tools/install.sh build --goldendict ~/dict/indic-english      # GoldenDict: then
 tools/install.sh build --koreader kobo                        # an e-reader reachable over SSH
 ```
 
+To keep several readers current while entries are still being added, run `tools/release.sh` from a timer: it installs
+into GoldenDict, copies a compressed build to KOReader over SSH, and can publish to a signed
+[Kobo update channel](https://github.com/avikalpa/kobo-private-stack). Its settings are described at the top of the
+script. The newest built files are on the [`downloads`](https://github.com/avikalpa/indic-english-dictionary/tree/downloads)
+branch; unpack the archive into KOReader's `data/dict/`, or into a folder GoldenDict scans.
+
 KOReader keeps StarDict folders in `.adds/koreader/data/dict/` on a Kobo; the installer copies there, checks the
 copy by SHA-256 and only then replaces the old one, because overwriting files on an e-reader's FAT partition over a
 flaky link can leave them empty. Over USB, copy the `build/` files into `.adds/koreader/data/dict/indic-english/`.
