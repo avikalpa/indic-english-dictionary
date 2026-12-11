@@ -73,8 +73,8 @@ flaky link can leave them empty. Over USB, copy the `build/` files into `.adds/k
 
 ## Status
 
-Early. The headword list is 29,633 English lemmas in frequency order; the first target is the most common third
-of it. Entries are machine-drafted and validated, and batch review has not started yet, so treat what is in
+Early. The headword list is 29,633 English lemmas in frequency order. Words that would not stop a reader
+(`words/easy.txt`) are left out, and the rest are drafted a few thousand a day. Entries are machine-drafted and validated, and batch review has not started yet, so treat what is in
 `batches/` as drafts.
 
 ## How it is made
