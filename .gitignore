@@ -1,9 +1,9 @@
 batches/*.failed
+batches/*.lock
 batches/*.log
+batches/*.raw.txt
 batches/*.rejects.jsonl
 batches/*.usage.jsonl
 build/
 __pycache__/
 *.usage.jsonl
-batches/*.lock
-batches/*.raw.txt

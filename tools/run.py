@@ -3,15 +3,19 @@
 
 Usage: run.py [--words words/ranked.txt] [--from 1] [--to 9877] [--batch 50] [--workers 8] [--per-call 3]
               [--model M] [--effort E] [--pause SECONDS] [--order up|down]
+              [--skip words/easy.txt] [--per-day N]
 
 Two runs may share a range from opposite ends (--order down), for example on two different plans: a batch is claimed
 with a NNNNN.lock file holding the run's process id, and the other run skips it while that process is alive.
+
+--skip leaves out the headwords listed in a file. --per-day stops starting calls once N entries have been written
+since local midnight and carries on the next day; entries written before a restart count, read from the run log.
 
 Batch n holds ranks (n-1)*BATCH+1 .. n*BATCH and is written to batches/NNNNN.jsonl, so batch files are the same on
 every run. Each worker takes the next unfinished batch; finished headwords are skipped, so the run resumes after a
 stop. Progress goes to batches/run.log.
 """
-import os, pathlib, sys, threading, time
+import os, pathlib, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -28,6 +32,42 @@ model, effort, pause = opt("--model", "claude-haiku-5-5"), opt("--effort", "medi
 order = opt("--order", "up")
 out_dir = ROOT / "batches"
 lock = threading.Lock()
+skip = {w.strip() for w in (ROOT / opt("--skip", "")).read_text().splitlines()} if "--skip" in a else set()
+per_day = int(opt("--per-day", "0"))
+quota_lock = threading.Lock()
+started = {}  # date -> headwords asked for by this process, finished or not
+resting = set()
+
+
+def written_today(day):
+    log_path = out_dir / "run.log"
+    n = 0
+    if log_path.exists():
+        with log_path.open(encoding="utf8", errors="replace") as f:
+            for l in f:
+                if l.startswith(day):
+                    m = re.search(r'"written": (\d+)', l)
+                    n += int(m.group(1)) if m else 0
+    return n
+
+
+def quota(n):
+    """Wait until the day has room for n more entries."""
+    while per_day:
+        day = time.strftime("%Y-%m-%d")
+        with quota_lock:
+            if day not in started:
+                started.clear()
+                started[day] = written_today(day)
+            if started[day] + n <= per_day:
+                started[day] += n
+                return
+            first_to_notice = day not in resting
+            resting.add(day)
+        if first_to_notice:
+            log(f"daily quota of {per_day} reached, resting until midnight")
+        time.sleep(120)
+
 
 
 def log(msg):
@@ -37,7 +77,7 @@ def log(msg):
 
 def job(n):
     words = ranked[(n - 1) * size: n * size]
-    words = [w for i, w in enumerate(words, (n - 1) * size + 1) if lo <= i <= hi]
+    words = [w for i, w in enumerate(words, (n - 1) * size + 1) if lo <= i <= hi and w not in skip]
     path = out_dir / f"{n:05d}.jsonl"
     if not set(words) - headwords(path):
         return
@@ -52,7 +92,7 @@ def job(n):
     lock_path.write_text(str(os.getpid()))
     log(f"batch {n:05d} start ({len(words)} words, {model} {effort})")
     try:
-        generate(words, path, model, effort, per, log=lambda m: log(f"{n:05d} {m}"), pause=pause)
+        generate(words, path, model, effort, per, log=lambda m: log(f"{n:05d} {m}"), pause=pause, gate=quota)
     finally:
         lock_path.unlink(missing_ok=True)
     log(f"batch {n:05d} done")

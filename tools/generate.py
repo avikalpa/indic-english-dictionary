@@ -71,13 +71,13 @@ def headwords(path):
 CODEX = pathlib.Path.home() / ".ygg/ynpm/bin/codex"
 
 
-def run_once(prompt, model, effort):
+def run_once(prompt, model, effort, system=SYSTEM):
     """One drafting call. Returns (text, usage record) or (None, reason)."""
     if model.startswith("claude"):
         # project settings only: the user's global memory files would otherwise ride along on every call
         r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort, "--output-format", "json",
                             "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
-                            "--system-prompt", SYSTEM],
+                            "--system-prompt", system],
                            input=prompt, capture_output=True, text=True, cwd="/tmp")
         try:
             res = json.loads(r.stdout)
@@ -92,7 +92,7 @@ def run_once(prompt, model, effort):
     out = pathlib.Path(tempfile.mkdtemp()) / "last.txt"
     r = subprocess.run([str(CODEX), "exec", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
                         "-m", model, "-c", f'model_reasoning_effort="{effort}"', "--output-last-message", str(out),
-                        SYSTEM + "\n\n" + prompt + "\n\nReply with only the JSON Lines, nothing else."],
+                        system + "\n\n" + prompt + "\n\nReply with only the JSON Lines, nothing else."],
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, cwd=out.parent)
     m = re.search(r"tokens used\s*([\d,]+)", r.stdout + r.stderr)
     text = out.read_text(encoding="utf8") if out.exists() else ""
@@ -115,11 +115,11 @@ def until_reset(msg):
     return max(int(target - time.time()), 0) + 60
 
 
-def call(prompt, model, effort, log=print):
+def call(prompt, model, effort, log=print, system=SYSTEM):
     """One call, waiting out failures (2 min, doubling, at most 30 min a wait)."""
     wait = 120
     while True:
-        text, info = run_once(prompt, model, effort)
+        text, info = run_once(prompt, model, effort, system)
         if text is not None:
             return text, info
         secs = until_reset(str(info))
@@ -133,7 +133,7 @@ def call(prompt, model, effort, log=print):
         wait = min(wait * 2, 1800)
 
 
-def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print, pause=0):
+def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print, pause=0, gate=None):
     out_path = pathlib.Path(out_path)
     failed_path = out_path.with_suffix(".failed")
     done = headwords(out_path) | {w for w in (failed_path.read_text().split() if failed_path.exists() else [])}
@@ -141,6 +141,8 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
     tries = {}
     while todo:
         chunk, todo = todo[:per], todo[per:]
+        if gate:
+            gate(len(chunk))  # blocks while the day's quota is used up
         prompt = "Write the entries, one JSON line each, for these headwords:\n" + "\n".join(chunk)
         t = time.time()
         text, info = call(prompt, model, effort, log)
