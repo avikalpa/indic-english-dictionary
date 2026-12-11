@@ -3,6 +3,7 @@
 #
 #   tools/install.sh BUILD_DIR --goldendict DIR      copy into a folder GoldenDict scans (e.g. ~/dict/indic-english)
 #   tools/install.sh BUILD_DIR --koreader SSH_HOST   copy into KOReader's data/dict on an e-reader over ssh
+#                                                    (KOREADER_DICT names the folder; the default is a Kobo's)
 #
 # The KOReader copy is staged next to the target, checked by sha256, and only then moved into place: on the FAT
 # file systems e-readers use, overwriting files in place over a flaky link can leave them empty.
@@ -14,8 +15,10 @@ while [ $# -gt 0 ]; do
   case $1 in
     --goldendict)
       dst=$2; shift 2
-      mkdir -p "$dst"; cp "$src"/$name.* "$dst"/
-      echo "goldendict: $(ls "$dst" | wc -l) files in $dst (rescan: Edit > Dictionaries > Rescan now, or restart)";;
+      mkdir -p "$dst"
+      # renamed into place, so that a running GoldenDict keeps reading the old files until it rescans
+      for f in "$src"/$name.*; do cp "$f" "$dst/.incoming" && mv "$dst/.incoming" "$dst/${f##*/}"; done
+      echo "goldendict: $(ls "$dst" | wc -l) files in $dst (read at the next start or rescan)";;
     --koreader)
       host=$2; shift 2
       d=$KOREADER_DICT/$name
