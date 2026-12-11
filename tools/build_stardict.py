@@ -15,6 +15,20 @@ e_ = html.escape
 LABEL = {"technical": "", "formal": "formal", "informal": "informal", "literary": "literary"}
 
 
+def british():
+    """words/british.txt as {headword: ([every British form], British spelling of the headword or None)}."""
+    out = {}
+    for l in (ROOT / "words/british.txt").read_text(encoding="utf8").splitlines():
+        if l and not l.startswith("#"):
+            form, head, *same = l.split("\t")
+            forms, shown = out.get(head, ([], None))
+            out[head] = (forms + [form], form if same else shown)
+    return out
+
+
+BRITISH = british()
+
+
 def labels(ls):
     out = []
     for l in ls or []:
@@ -46,6 +60,9 @@ def english(e):
     if ipa.get("us"):
         top += f' &#160;<span class="small">US /{e_(ipa["us"])}/</span>'
     out.append(para(top, "pron"))
+    uk = BRITISH.get(e["h"], ([], None))[1]
+    if uk:
+        out.append(para("British spelling: <b>" + e_(uk) + "</b>", "small"))
     if e.get("f"):
         out.append(para("also " + e_(", ".join(e["f"])), "small"))
     senses = []
@@ -141,8 +158,8 @@ def article(e):
 
 
 def index_words(e):
-    """Words that should lead to this entry: irregular forms and every Indic equivalent."""
-    out = list(e.get("f", []))
+    """Words that should lead to this entry: irregular forms, British spellings and every Indic equivalent."""
+    out = list(e.get("f", [])) + BRITISH.get(e["h"], ([], None))[0]
     for L in e.get("loc", {}).values():
         out += L.get("w", [])
         for s in L.get("s", []):

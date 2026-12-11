@@ -95,12 +95,12 @@ for factual fixes.
 | `tools/apply_patch.py` | applies a review patch |
 | `tools/validate.py` | schema and style checks for a batch |
 | `batches/` | the entries, as JSON Lines |
-| `words/` | headword lists (`ranked.txt` is CC BY-SA 4.0, derived from wordfreq) |
+| `words/` | headword lists, and `british.txt`, the British spellings that lead to each entry (`ranked.txt` is CC BY-SA 4.0, derived from wordfreq) |
 
 ## Licence
 
 - **Dictionary data** (`batches/`, `examples/`, built dictionaries): [CC BY 4.0](LICENSE-DATA). Use it for anything,
   including commercially, with attribution: *Indic-English Dictionary, https://github.com/avikalpa/indic-english-dictionary*.
 - **Code, schema and documentation**: [MIT](LICENSE).
-- **`words/ranked.txt`**: CC BY-SA 4.0, because its order comes from [wordfreq](https://github.com/rspeer/wordfreq)'s
+- **`words/ranked.txt` and `words/british.txt`**: CC BY-SA 4.0, because their order and forms come from [wordfreq](https://github.com/rspeer/wordfreq)'s
   frequency data. The entries themselves are not derived from it.

@@ -1,0 +1,773 @@
+# British spellings and the headword each one leads to: form, headword, and "=" when it is the headword itself
+# respelled rather than an inflection of it. Entries are drafted under the American spelling; the exporter indexes
+# these forms and shows the British spelling on the entry. Candidate forms come from wordfreq, so CC BY-SA 4.0.
+acclimatisation	acclimatization	=
+acclimatise	acclimatize	=
+acclimatised	acclimatize
+actualisation	actualization	=
+agonised	agonize
+agonising	agonize
+aeroplane	airplane	=
+aeroplanes	airplane
+aluminium	aluminum	=
+amortisation	amortization	=
+anaesthetised	anaesthetized	=
+analyse	analyze	=
+analysed	analyze
+analysing	analyze
+analyser	analyzer	=
+analysers	analyzer
+anaesthesiologist	anesthesiologist	=
+anaesthesiology	anesthesiology	=
+antagonise	antagonize	=
+antagonised	antagonize
+antagonising	antagonize
+apologise	apologize	=
+apologised	apologize
+apologises	apologize
+apologising	apologize
+appetiser	appetizer	=
+appetising	appetizing	=
+arbour	arbor	=
+ardour	ardor	=
+armour	armor	=
+armoured	armor
+armours	armor
+armourer	armorer	=
+armourers	armorer
+armouries	armory
+armoury	armory	=
+artefacts	artifact
+arse	ass	=
+assise	assize	=
+atomiser	atomizer	=
+authorisation	authorization	=
+authorisations	authorization
+authorise	authorize	=
+authorised	authorize
+authorises	authorize
+authorising	authorize
+baise	baize	=
+baptise	baptize	=
+baptised	baptize
+baptising	baptize
+bastardised	bastardize
+behaviour	behavior	=
+behavioural	behavioral	=
+brutalised	brutalize
+calibre	caliber	=
+calibres	caliber
+candour	candor	=
+cannibalised	cannibalize
+canonisation	canonization	=
+canonised	canonize
+capitalisation	capitalization	=
+capitalise	capitalize	=
+capitalised	capitalize
+capitalising	capitalize
+catalyse	catalyze	=
+catalysed	catalyze
+catalyses	catalyze
+catalysing	catalyze
+categorisation	categorization	=
+categorise	categorize	=
+categorised	categorize
+categorising	categorize
+centre	center	=
+centred	center
+centres	center
+centimetre	centimeter	=
+centimetres	centimeter
+centralisation	centralization	=
+centralise	centralize	=
+centralising	centralize
+centralised	centralized	=
+characterisation	characterization	=
+characterisations	characterization
+characterise	characterize	=
+characterised	characterize
+characterises	characterize
+characterising	characterize
+cheque	check
+cheques	check
+chequebook	checkbook	=
+civilisation	civilization	=
+civilisations	civilization
+civilise	civilize	=
+civilising	civilize
+civilised	civilized	=
+clamour	clamor	=
+clamoured	clamor
+clamouring	clamor
+colonisation	colonization	=
+colonise	colonize	=
+colonised	colonize
+colonising	colonize
+coloniser	colonizer	=
+colonisers	colonizer
+colour	color	=
+colours	color
+colouration	coloration	=
+colourblind	colorblind	=
+coloured	colored	=
+coloureds	colored
+colourful	colorful	=
+colourfully	colorfully	=
+colouring	coloring	=
+colourless	colorless	=
+commercialisation	commercialization	=
+commercialise	commercialize	=
+commercialised	commercialize
+commercialising	commercialize
+compartmentalised	compartmentalize
+computerisation	computerization	=
+computerised	computerized	=
+conceptualisation	conceptualization	=
+conceptualise	conceptualize	=
+conceptualised	conceptualize
+conceptualising	conceptualize
+counselling	counsel
+criticise	criticize	=
+criticised	criticize
+criticises	criticize
+criticising	criticize
+crystallisation	crystallization	=
+crystallise	crystallize	=
+crystallised	crystallize
+crystallises	crystallize
+crystallising	crystallize
+kerb	curb
+kerbs	curb
+customisation	customization	=
+customise	customize	=
+customised	customize
+customising	customize
+decentralisation	decentralization	=
+decentralise	decentralize	=
+decentralised	decentralized	=
+decolonisation	decolonization	=
+decriminalisation	decriminalization	=
+decriminalise	decriminalize	=
+decriminalised	decriminalize
+decriminalising	decriminalize
+defence	defense	=
+defences	defense
+dehumanisation	dehumanization	=
+dehumanise	dehumanize	=
+dehumanised	dehumanize
+dehumanising	dehumanize
+demeanour	demeanor	=
+demilitarisation	demilitarization	=
+demilitarised	demilitarize
+demobilisation	demobilization	=
+demobilised	demobilize
+democratisation	democratization	=
+democratise	democratize	=
+democratising	democratize
+demoralisation	demoralization	=
+demoralise	demoralize	=
+demoralised	demoralize
+demoralising	demoralize
+deputise	deputize	=
+deputised	deputize
+deputising	deputize
+desensitised	desensitize
+destabilise	destabilize	=
+dialled	dial
+dialling	dial
+digitisation	digitization	=
+digitise	digitize	=
+digitised	digitize
+digitising	digitize
+discoloured	discolor
+discolouration	discoloration	=
+disfavour	disfavor	=
+dishonour	dishonor	=
+dishonoured	dishonor
+dishonouring	dishonor
+dishonourable	dishonorable	=
+dishonourably	dishonorably	=
+disorganisation	disorganization	=
+disorganised	disorganized	=
+draught	draft
+draughts	draft
+dramatisation	dramatization	=
+dramatise	dramatize	=
+dramatised	dramatize
+dramatising	dramatize
+dreamt	dream
+economise	economize	=
+oedema	edema	=
+empanelled	empanel
+empathise	empathize	=
+emphasise	emphasize	=
+emphasised	emphasize
+emphasises	emphasize
+emphasising	emphasize
+enamoured	enamored	=
+endeavour	endeavor	=
+endeavoured	endeavor
+endeavouring	endeavor
+endeavours	endeavor
+energise	energize	=
+energised	energize
+energising	energize
+energiser	energizer	=
+epicentre	epicenter	=
+epitomise	epitomize	=
+epitomised	epitomize
+epitomises	epitomize
+equalisation	equalization	=
+equalise	equalize	=
+equalised	equalize
+equalising	equalize
+equaliser	equalizer	=
+oesophagus	esophagus	=
+oestrogen	estrogen	=
+eulogised	eulogize
+evangelise	evangelize	=
+evangelising	evangelize
+familiarisation	familiarization	=
+familiarise	familiarize	=
+familiarised	familiarize
+familiarising	familiarize
+fantasise	fantasize	=
+fantasised	fantasize
+fantasising	fantasize
+favour	favor	=
+favoured	favor
+favouring	favor
+favours	favor
+favourable	favorable	=
+favourably	favorably	=
+favourite	favorite	=
+favourites	favorite
+favouritism	favoritism	=
+fertilisation	fertilization	=
+fertilise	fertilize	=
+fertilised	fertilize
+fertilising	fertilize
+fertiliser	fertilizer	=
+fertilisers	fertilizer
+fervour	fervor	=
+fibre	fiber	=
+fibres	fiber
+fictionalised	fictionalized	=
+finalise	finalize	=
+finalised	finalize
+finalising	finalize
+flavour	flavor	=
+flavoured	flavor
+flavours	flavor
+flavourful	flavorful	=
+flavouring	flavoring	=
+flavourings	flavoring
+flavourless	flavorless	=
+formalisation	formalization	=
+formalise	formalize	=
+formalised	formalize
+formalising	formalize
+fossilised	fossilized	=
+galvanise	galvanize	=
+galvanised	galvanize
+galvanising	galvanize
+generalisation	generalization	=
+generalisations	generalization
+generalise	generalize	=
+generalised	generalize
+generalising	generalize
+globalisation	globalization	=
+gramme	gram	=
+grammes	gram
+greyness	grayness	=
+gynaecological	gynecological	=
+gynaecologist	gynecologist	=
+gynaecologists	gynecologist
+gynaecology	gynecology	=
+harbour	harbor	=
+harboured	harbor
+harbouring	harbor
+harbours	harbor
+harmonisation	harmonization	=
+harmonise	harmonize	=
+harmonised	harmonize
+harmonising	harmonize
+haematologist	hematologist	=
+haematology	hematology	=
+homoeopathic	homeopathic	=
+homoeopathy	homeopathy	=
+homogenisation	homogenization	=
+homogenised	homogenize
+honour	honor	=
+honoured	honor
+honouring	honor
+honours	honor
+honourable	honorable	=
+honourably	honorably	=
+honourary	honorary	=
+hospitalisation	hospitalization	=
+hospitalisations	hospitalization
+hospitalised	hospitalized	=
+humanise	humanize	=
+humanised	humanize
+humanising	humanize
+humour	humor	=
+humoured	humor
+humouring	humor
+humours	humor
+humourist	humorist	=
+humourless	humorless	=
+humourous	humorous	=
+hypnotise	hypnotize	=
+hypnotised	hypnotize
+hypnotising	hypnotize
+hypoglycaemia	hypoglycemia	=
+hypoglycaemic	hypoglycemic	=
+hypothesise	hypothesize	=
+hypothesised	hypothesize
+idealisation	idealization	=
+idealise	idealize	=
+idealised	idealize
+idolise	idolize	=
+idolised	idolize
+idolising	idolize
+immobilisation	immobilization	=
+immobilise	immobilize	=
+immobilised	immobilize
+immortalise	immortalize	=
+immortalised	immortalize
+immunisation	immunization	=
+immunisations	immunization
+immunised	immunize
+individualised	individualized	=
+industrialisation	industrialization	=
+industrialising	industrialize
+industrialised	industrialized	=
+inglourious	inglorious	=
+initialisation	initialization	=
+initialise	initialize	=
+instalments	installment
+institutionalised	institutionalize
+internalise	internalize	=
+internalised	internalize
+internalising	internalize
+ionisation	ionization	=
+ionised	ionize
+ionising	ionize
+italicised	italicize
+itemised	itemize
+jeopardise	jeopardize	=
+jeopardised	jeopardize
+jeopardising	jeopardize
+kilogramme	kilogram	=
+kilogrammes	kilogram
+kilometre	kilometer	=
+kilometres	kilometer
+labour	labor	=
+laboured	labor
+labouring	labor
+labours	labor
+labourer	laborer	=
+labourers	laborer
+lacklustre	lackluster	=
+learnt	learn
+legalisation	legalization	=
+legalise	legalize	=
+legalised	legalize
+legalising	legalize
+legitimise	legitimize	=
+legitimised	legitimize
+legitimising	legitimize
+leukaemia	leukemia	=
+leveller	leveler	=
+liberalisation	liberalization	=
+liberalise	liberalize	=
+liberalised	liberalize
+liberalising	liberalize
+litre	liter	=
+litres	liter
+localisation	localization	=
+localise	localize	=
+localised	localize
+magnetised	magnetize
+manoeuvre	maneuver	=
+manoeuvred	maneuver
+manoeuvres	maneuver
+manoeuvring	maneuver
+marvellous	marvelous	=
+materialise	materialize	=
+materialised	materialize
+materialises	materialize
+materialising	materialize
+maths	math
+maximisation	maximization	=
+maximise	maximize	=
+maximised	maximize
+maximises	maximize
+maximising	maximize
+mechanisation	mechanization	=
+mechanised	mechanized	=
+memorialised	memorialize
+memorisation	memorization	=
+memorise	memorize	=
+memorised	memorize
+memorising	memorize
+mesmerise	mesmerize	=
+mesmerised	mesmerize
+mesmerising	mesmerize
+metabolise	metabolize	=
+metabolised	metabolize
+metre	meter	=
+metres	meter
+micrometres	micrometer
+militarisation	militarization	=
+militarised	militarize
+millilitre	milliliter	=
+millilitres	milliliter
+millimetre	millimeter	=
+millimetres	millimeter
+miniaturisation	miniaturization	=
+miniaturised	miniaturize
+minimisation	minimization	=
+minimise	minimize	=
+minimised	minimize
+minimises	minimize
+minimising	minimize
+misbehaviour	misbehavior	=
+misdemeanour	misdemeanor	=
+misdemeanours	misdemeanor
+mitre	miter	=
+mitred	miter
+mobilisation	mobilization	=
+mobilise	mobilize	=
+mobilised	mobilize
+mobilises	mobilize
+mobilising	mobilize
+modernisation	modernization	=
+modernise	modernize	=
+modernised	modernize
+modernising	modernize
+moisturise	moisturize	=
+moisturised	moisturize
+moisturising	moisturize
+moisturiser	moisturizer	=
+moisturisers	moisturizer
+mould	mold	=
+moulded	mold
+moulds	mold
+moulder	molder	=
+mouldering	molder
+moulding	molding	=
+mouldings	molding
+mouldy	moldy	=
+monetise	monetize	=
+monetised	monetize
+monetising	monetize
+monopolise	monopolize	=
+monopolised	monopolize
+monopolising	monopolize
+moralising	moralize
+motorised	motorized	=
+multicoloured	multicolored	=
+nationalisation	nationalization	=
+nationalise	nationalize	=
+nationalised	nationalize
+nationalising	nationalize
+naturalisation	naturalization	=
+naturalised	naturalize
+neighbour	neighbor	=
+neighbouring	neighbor
+neighbours	neighbor
+neighbourhood	neighborhood	=
+neighbourhoods	neighborhood
+neighbourliness	neighborliness	=
+neighbourly	neighborly	=
+neutralisation	neutralization	=
+neutralise	neutralize	=
+neutralised	neutralize
+neutralises	neutralize
+neutralising	neutralize
+normalisation	normalization	=
+normalise	normalize	=
+normalised	normalize
+normalises	normalize
+normalising	normalize
+odour	odor	=
+odours	odor
+odourless	odorless	=
+offence	offense	=
+offences	offense
+optimisation	optimization	=
+optimisations	optimization
+optimise	optimize	=
+optimised	optimize
+optimising	optimize
+organisation	organization	=
+organisations	organization
+organise	organize	=
+organised	organize
+organises	organize
+organising	organize
+organiser	organizer	=
+organisers	organizer
+ostracised	ostracize
+oxidise	oxidize	=
+oxidised	oxidize
+oxidising	oxidize
+pyjamas	pajamas	=
+paralyse	paralyze	=
+paralysed	paralyze
+paralysing	paralyze
+parlour	parlor	=
+parlours	parlor
+pasteurisation	pasteurization	=
+pasteurised	pasteurize
+patronise	patronize	=
+patronised	patronize
+patronising	patronize
+pedestrianised	pedestrianized	=
+paediatric	pediatric	=
+paediatrics	pediatric
+paediatrician	pediatrician	=
+paediatricians	pediatrician
+penalise	penalize	=
+penalised	penalize
+penalising	penalize
+personalise	personalize	=
+personalised	personalize
+personalising	personalize
+plagiarised	plagiarize
+plagiarising	plagiarize
+ploughed	plow
+polarisation	polarization	=
+polarise	polarize	=
+polarising	polarize
+polarised	polarized	=
+politicise	politicize	=
+politicised	politicize
+politicising	politicize
+polymerisation	polymerization	=
+popularisation	popularization	=
+popularise	popularize	=
+popularised	popularize
+popularising	popularize
+practised	practice
+practising	practice
+pressurisation	pressurization	=
+pressurise	pressurize	=
+pressurised	pressurize
+pressurising	pressurize
+prioritise	prioritize	=
+prioritised	prioritize
+prioritises	prioritize
+prioritising	prioritize
+privatisation	privatization	=
+privatisations	privatization
+privatise	privatize	=
+privatised	privatize
+privatising	privatize
+prise	prize	=
+prised	prize
+prising	prize
+proselytising	proselytize
+publicise	publicize	=
+publicised	publicize
+publicising	publicize
+pulverised	pulverize
+pulverising	pulverize
+rancour	rancor	=
+randomised	randomized	=
+rationalisation	rationalization	=
+rationalise	rationalize	=
+rationalised	rationalize
+rationalising	rationalize
+realisable	realizable	=
+realisation	realization	=
+realise	realize	=
+realised	realize
+realises	realize
+realising	realize
+recognisable	recognizable	=
+recognise	recognize	=
+recognised	recognize
+recognises	recognize
+recognising	recognize
+regularise	regularize	=
+regularised	regularize
+reorganisation	reorganization	=
+reorganisations	reorganization
+reorganise	reorganize	=
+reorganised	reorganize
+reorganising	reorganize
+revitalisation	revitalization	=
+revitalise	revitalize	=
+revitalised	revitalize
+revitalising	revitalize
+revolutionise	revolutionize	=
+revolutionised	revolutionize
+revolutionising	revolutionize
+rigour	rigor	=
+rigours	rigor
+romanticise	romanticize	=
+romanticised	romanticize
+romanticising	romanticize
+rubberised	rubberized	=
+rumour	rumor	=
+rumoured	rumor
+rumours	rumor
+sanitise	sanitize	=
+sanitised	sanitize
+satirise	satirize	=
+satirised	satirize
+satirises	satirize
+satirising	satirize
+savour	savor	=
+savoured	savor
+savouring	savor
+savours	savor
+savoury	savory	=
+scandalised	scandalize
+sceptre	scepter	=
+scrutinise	scrutinize	=
+scrutinised	scrutinize
+scrutinising	scrutinize
+secularisation	secularization	=
+sensitisation	sensitization	=
+sensitised	sensitize
+septicaemia	septicemia	=
+serialisation	serialization	=
+serialised	serialize
+sceptic	skeptic	=
+sceptics	skeptic
+sceptical	skeptical	=
+sceptically	skeptically	=
+scepticism	skepticism	=
+socialisation	socialization	=
+socialise	socialize	=
+socialised	socialize
+socialising	socialize
+specialisation	specialization	=
+specialisations	specialization
+specialise	specialize	=
+specialised	specialize
+specialises	specialize
+specialising	specialize
+spectre	specter	=
+spectres	specter
+spelt	spell
+splendour	splendor	=
+spoilt	spoil
+stabilisation	stabilization	=
+stabilise	stabilize	=
+stabilised	stabilize
+stabilises	stabilize
+stabilising	stabilize
+stabiliser	stabilizer	=
+stabilisers	stabilizer
+standardisation	standardization	=
+standardise	standardize	=
+standardised	standardize
+standardising	standardize
+sterilisation	sterilization	=
+sterilise	sterilize	=
+sterilised	sterilize
+sterilising	sterilize
+stigmatise	stigmatize	=
+stigmatised	stigmatize
+stigmatising	stigmatize
+stylised	stylized	=
+subsidise	subsidize	=
+subsidised	subsidize
+subsidises	subsidize
+subsidising	subsidize
+succour	succor	=
+summarise	summarize	=
+summarised	summarize
+summarises	summarize
+summarising	summarize
+symbolise	symbolize	=
+symbolised	symbolize
+symbolises	symbolize
+symbolising	symbolize
+sympathise	sympathize	=
+sympathised	sympathize
+sympathises	sympathize
+sympathising	sympathize
+sympathiser	sympathizer	=
+sympathisers	sympathizer
+synchronisation	synchronization	=
+synchronise	synchronize	=
+synchronised	synchronize
+synchronising	synchronize
+synthesise	synthesize	=
+synthesised	synthesize
+synthesising	synthesize
+synthesiser	synthesizer	=
+synthesisers	synthesizer
+tantalising	tantalize
+terrorise	terrorize	=
+terrorised	terrorize
+terrorising	terrorize
+theorise	theorize	=
+theorised	theorize
+theorising	theorize
+tyre	tire	=
+tyred	tire
+tyres	tire
+tranquilliser	tranquillizer	=
+tranquillisers	tranquillizer
+traumatise	traumatize	=
+traumatising	traumatize
+traumatised	traumatized	=
+trialled	trial
+trialling	trial
+tricolour	tricolor	=
+trivialise	trivialize	=
+trivialising	trivialize
+tumour	tumor	=
+tumours	tumor
+unauthorised	unauthorized	=
+uncivilised	uncivilized	=
+unfavourable	unfavorable	=
+unfavourably	unfavorably	=
+unionisation	unionization	=
+unionised	unionize
+unlabelled	unlabeled	=
+unorganised	unorganized	=
+unrealised	unrealized	=
+unrecognisable	unrecognizable	=
+unrecognised	unrecognized	=
+unsavoury	unsavory	=
+urbanisation	urbanization	=
+urbanised	urbanized	=
+utilisation	utilization	=
+utilise	utilize	=
+utilised	utilize
+utilises	utilize
+utilising	utilize
+valour	valor	=
+vandalise	vandalize	=
+vandalised	vandalize
+vandalising	vandalize
+vapour	vapor	=
+vapours	vapor
+vaporise	vaporize	=
+vaporised	vaporize
+vaporiser	vaporizer	=
+verbalise	verbalize	=
+victimisation	victimization	=
+victimised	victimize
+vigour	vigor	=
+visualisation	visualization	=
+visualise	visualize	=
+visualised	visualize
+visualising	visualize
+vocalisation	vocalization	=
+vocalisations	vocalization
+vocalise	vocalize	=
+watercolour	watercolor	=
+watercolours	watercolor
+westernised	westernize
+womaniser	womanizer	=
+womanising	womanizing	=
+jewellery	jewelry	=
