@@ -3,10 +3,14 @@
 
 Usage: run.py [--words words/ranked.txt] [--from 1] [--to 9877] [--batch 50] [--workers 8] [--per-call 3]
               [--model M] [--effort E] [--pause SECONDS] [--order up|down]
-              [--skip words/easy.txt] [--per-day N]
+              [--skip words/easy.txt] [--per-day N] [--host SSH_HOST]
 
 Two runs may share a range from opposite ends (--order down), for example on two different plans: a batch is claimed
 with a NNNNN.lock file holding the run's process id, and the other run skips it while that process is alive.
+
+--host sends every call to another machine over SSH, where that machine's own Claude Code login answers it. Run
+one copy without --host and one with it, on the same checkout and with opposite --order, to draft on two plans at
+once; the batch locks and the daily quota (read from the shared run log) cover both.
 
 --skip leaves out the headwords listed in a file. --per-day stops starting calls once N entries have been written
 since local midnight and carries on the next day; entries written before a restart count, read from the run log.
@@ -30,6 +34,9 @@ lo, hi, size = int(opt("--from", "1")), int(opt("--to", str(len(ranked)))), int(
 workers, per = int(opt("--workers", "8")), int(opt("--per-call", "3"))
 model, effort, pause = opt("--model", "claude-haiku-5-5"), opt("--effort", "medium"), int(opt("--pause", "0"))
 order = opt("--order", "up")
+if "--host" in a:
+    import generate as G
+    G.HOST = opt("--host", "")
 out_dir = ROOT / "batches"
 lock = threading.Lock()
 skip = {w.strip() for w in (ROOT / opt("--skip", "")).read_text().splitlines()} if "--skip" in a else set()

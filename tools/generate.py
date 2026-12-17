@@ -8,10 +8,10 @@ A model name starting with "claude" runs through the Claude Code CLI, anything e
 --pause waits after each call, to keep a run inside a share of a plan's usage window.
 
 Appends schema-valid entries to OUT.jsonl and skips headwords already there, so a run can be stopped and restarted.
-A headword that fails twice is written to OUT.failed and left for a later run. Usage per call goes to
+A headword that fails three times is written to OUT.failed and left for a later run. Usage per call goes to
 OUT.usage.jsonl. A failed call (a usage limit, a network error) is retried after a growing pause, never dropped.
 """
-import json, pathlib, re, shutil, subprocess, sys, tempfile, time
+import json, os, pathlib, re, shlex, shutil, subprocess, sys, tempfile, time
 import jsonschema
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -69,16 +69,20 @@ def headwords(path):
 
 
 CODEX = pathlib.Path.home() / ".ygg/ynpm/bin/codex"
+# CLAUDE_HOST names an SSH host whose own Claude Code login drafts the entries, to spread the work over two plans.
+HOST = os.environ.get("CLAUDE_HOST", "")
 
 
 def run_once(prompt, model, effort, system=SYSTEM):
     """One drafting call. Returns (text, usage record) or (None, reason)."""
     if model.startswith("claude"):
         # project settings only: the user's global memory files would otherwise ride along on every call
-        r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort, "--output-format", "json",
-                            "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
-                            "--system-prompt", system],
-                           input=prompt, capture_output=True, text=True, cwd="/tmp")
+        cmd = ["claude", "-p", "--model", model, "--effort", effort, "--output-format", "json",
+               "--tools", "", "--strict-mcp-config", "--setting-sources", "project", "--system-prompt", system]
+        if HOST:  # another machine, signed in to another account; the prompt still goes over stdin
+            cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", HOST,
+                   "cd /tmp && exec " + " ".join(map(shlex.quote, cmd))]
+        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd="/tmp")
         try:
             res = json.loads(r.stdout)
         except json.JSONDecodeError:
@@ -175,7 +179,7 @@ def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, 
             if w in got:
                 continue
             tries[w] = tries.get(w, 0) + 1
-            if tries[w] < 2:
+            if tries[w] < 3:
                 todo.append(w)
             else:
                 with failed_path.open("a") as f:
