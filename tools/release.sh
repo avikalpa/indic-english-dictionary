@@ -34,7 +34,9 @@ changed() { [ "$(cat "$state/$1.sum" 2>/dev/null)" != "$sum" ]; }
 work=$(mktemp -d "$state/work.XXXXXX")
 trap 'rm -rf "$work"' EXIT INT TERM
 name=indic-english
-python3 tools/build_stardict.py "$work/plain" batches/[0-9]*[0-9].jsonl batches/extra.jsonl
+# batches/easy-*.jsonl hold the common words, written separately from the ranked batches
+python3 tools/build_stardict.py "$work/plain" batches/[0-9]*[0-9].jsonl batches/extra.jsonl \
+    $(find batches -maxdepth 1 -name 'easy-[0-9]*.jsonl' | sort)
 count=$(sed -n 's/^wordcount=//p' "$work/plain/$name.ifo")
 last=$(cat "$state/count" 2>/dev/null || echo 0)
 [ "$count" -ge $((last * 98 / 100)) ] || { echo "refused: $count entries, the last release had $last" >&2; exit 1; }
