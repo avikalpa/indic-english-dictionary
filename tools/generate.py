@@ -126,6 +126,11 @@ def call(prompt, model, effort, log=print, system=SYSTEM):
         text, info = run_once(prompt, model, effort, system)
         if text is not None:
             return text, info
+        if re.search(r"can.t help with this|legal/aup", str(info)):
+            # A usage-policy refusal gives the same answer every time it is asked. Hand back nothing, so the words
+            # count as a failed try and end up in the .failed file instead of holding a worker forever.
+            log(f"refused by the model's usage policy, not retrying: {str(info).strip()[:120]}")
+            return "", {"refused": True}
         secs = until_reset(str(info))
         if secs:  # a usage limit names its reset time: sleep until just after it, then carry on
             log(f"usage limit, sleeping {secs}s until the reset: {str(info).strip()}")
