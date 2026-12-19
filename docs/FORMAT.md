@@ -1,6 +1,6 @@
 # Batches and builds
 
-- **Word list.** `words/ranked.txt` ranks about 29,600 headwords by frequency in modern English (inflected forms
+- **Word list.** `words/ranked.txt` ranks about 43,200 headwords by frequency in modern English (inflected forms
   folded into their lemma). Batch *n* is ranks (n−1)·50+1 to n·50 and lives in `batches/NNNNN.jsonl`, so batch files
   are stable across runs. A finished entry is about 11 KB, mostly Bengali and Devanagari text, so 50 entries are about
   300,000 tokens: a reviewer with a 1M-token context can read a whole batch plus the style guide and rewrite it.
