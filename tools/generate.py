@@ -4,7 +4,8 @@
 Usage: generate.py WORDS.txt OUT.jsonl [--model claude-haiku-5-5|gpt-6.1-terra] [--effort medium] [--per-call 3]
                    [--pause SECONDS]
 
-A model name starting with "claude" runs through the Claude Code CLI, anything else through the Codex CLI.
+A model name starting with "claude" runs through the Claude Code CLI, a provider/model name such as
+opencode/deepseek-v4.1-flash-free through the OpenCode CLI, anything else through the Codex CLI.
 --pause waits after each call, to keep a run inside a share of a plan's usage window.
 
 Appends schema-valid entries to OUT.jsonl and skips headwords already there, so a run can be stopped and restarted.
@@ -69,6 +70,7 @@ def headwords(path):
 
 
 CODEX = pathlib.Path.home() / ".ygg/ynpm/bin/codex"
+OPENCODE = shutil.which("opencode") or "opencode"
 # CLAUDE_HOST names an SSH host whose own Claude Code login drafts the entries, to spread the work over two plans.
 HOST = os.environ.get("CLAUDE_HOST", "")
 
@@ -93,6 +95,26 @@ def run_once(prompt, model, effort, system=SYSTEM):
         return res["result"], {"in": u.get("input_tokens"), "cache_read": u.get("cache_read_input_tokens"),
                                "cache_write": u.get("cache_creation_input_tokens"), "out": u.get("output_tokens"),
                                "cost_usd": res.get("total_cost_usd")}
+    if "/" in model:  # OpenCode: run in an empty directory, so its agent has nothing to read or change
+        tmp = tempfile.mkdtemp()
+        r = subprocess.run([OPENCODE, "run", "--archived", "--format", "json", "-m", model,
+                            system + "\n\n" + prompt + "\n\nReply with only the JSON Lines, nothing else."],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, cwd=tmp)
+        shutil.rmtree(tmp, ignore_errors=True)
+        text, tokens = "", {}
+        for l in r.stdout.splitlines():
+            try:
+                ev = json.loads(l)
+            except json.JSONDecodeError:
+                continue
+            part = ev.get("part", {})
+            if ev.get("type") == "text":
+                text += part.get("text", "")
+            elif ev.get("type") == "step_finish":
+                tokens = part.get("tokens", {})
+        if r.returncode or not text.strip():
+            return None, (r.stderr or r.stdout)[-200:]
+        return text, {"in": tokens.get("input"), "out": tokens.get("output"), "cost_usd": 0}
     out = pathlib.Path(tempfile.mkdtemp()) / "last.txt"
     r = subprocess.run([str(CODEX), "exec", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
                         "-m", model, "-c", f'model_reasoning_effort="{effort}"', "--output-last-message", str(out),
@@ -142,9 +164,10 @@ def call(prompt, model, effort, log=print, system=SYSTEM):
         wait = min(wait * 2, 1800)
 
 
-def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print, pause=0, gate=None):
+def generate(words, out_path, model="claude-haiku-5-5", effort="medium", per=3, log=print, pause=0, gate=None,
+             failed_path=None):
     out_path = pathlib.Path(out_path)
-    failed_path = out_path.with_suffix(".failed")
+    failed_path = pathlib.Path(failed_path) if failed_path else out_path.with_suffix(".failed")
     done = headwords(out_path) | {w for w in (failed_path.read_text().split() if failed_path.exists() else [])}
     todo = [w for w in words if w not in done]
     tries = {}
