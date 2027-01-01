@@ -1,0 +1,10 @@
+format=1
+serial=1798832028
+components=indic-english
+indic-english.version=20270102-0103-43134
+indic-english.url=https://raw.githubusercontent.com/avikalpa/indic-english-dictionary/downloads/indic-english-20270102-0103-43134.tar.gz
+indic-english.sha256=a07a6b86bee1f7a6e1645757c0946dee6a20eb57175880a4e0a2e2c8479ba04d
+indic-english.size=101861639
+indic-english.dest=.adds/koreader/data/dict
+indic-english.top=indic-english
+indic-english.needs_home=1
