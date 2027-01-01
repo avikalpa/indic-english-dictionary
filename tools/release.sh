@@ -89,14 +89,25 @@ if [ -n "${KOBO_KEY:-}" ] && changed kobo && due kobo "${KOBO_HOURS:-12}"; then
     tar --sort=name --owner=0 --group=0 --numeric-owner -C "$work" -czf "$state/downloads/$name-$version.tar.gz" "$name"
     # keep the previous archive: a list cached on the way may still name it
     ls -t "$state/downloads/$name"-*.tar.gz | tail -n +3 | xargs -r rm -f
-    git init -q -b downloads "$work/branch"
-    cp "$state/downloads/$name"-*.tar.gz "$work/branch/"
-    echo "Built dictionary files, replaced at every release. Source and instructions are on the main branch." > "$work/branch/README.md"
-    tools/update_list.sh "$state/downloads/$name-$version.tar.gz" "$raw/$name-$version.tar.gz" "$version" \
-      "$KOBO_KEY" "$work/branch"
-    hooks=$(git rev-parse --path-format=absolute --git-path hooks)
-    (cd "$work/branch" && git config core.hooksPath "$hooks" && git add . && git commit -q -m "Dictionary files, $count entries" &&
-      git push -q -f "$remote" downloads)
+    # a folder that is kept, so that what the branch held before is at hand when a push hook compares the two
+    b=$state/branch
+    [ -d "$b/.git" ] || git init -q -b downloads "$b"
+    git config --file "$b/.git/config" core.hooksPath "$(git rev-parse --path-format=absolute --git-path hooks)"
+    find "$b" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+    cp "$state/downloads/$name"-*.tar.gz "$b/"
+    echo "Built dictionary files, replaced at every release. Source and instructions are on the main branch." > "$b/README.md"
+    tools/update_list.sh "$state/downloads/$name-$version.tar.gz" "$raw/$name-$version.tar.gz" "$version" "$KOBO_KEY" "$b"
+    cd "$b"
+    if old=$(git ls-remote "$remote" refs/heads/downloads | cut -f1) && [ -n "$old" ]; then
+      git cat-file -e "$old" 2>/dev/null || git fetch -q --depth 1 "$remote" downloads
+      git update-ref refs/before "$old"
+    fi
+    git add -A
+    new=$(git commit-tree "$(git write-tree)" -m "Dictionary files, $count entries")
+    git update-ref refs/heads/downloads "$new"
+    git push -q -f "$remote" downloads
+    git update-ref refs/before "$new"
+    git reflog expire --expire=now --all; git gc -q --prune=now
   )
   if [ $? = 0 ]; then done_ kobo; else failed=1; fi
   set -e
