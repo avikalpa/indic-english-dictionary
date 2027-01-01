@@ -8,8 +8,7 @@
 #   GOLDENDICT_DIR=$HOME/dict/indic-english          every run in which entries changed
 #   KOREADER_TARGETS="phone:/sdcard/koreader/data/dict"   ssh host:folder, space separated
 #   KOREADER_HOURS=6                                 at most this often
-#   KOBO_CHANNEL=/path/to/kobo-private-stack         a clone used for nothing else: it is reset to its remote
-#   KOBO_KEY=/path/to/channel-signing.pem
+#   KOBO_KEY=/path/to/signing-key.pem                signs the list a Kobo checks for updates
 #   KOBO_HOURS=12
 #   COMMIT_HOURS=2                                   commit and push the drafts; 0 = never
 #
@@ -77,10 +76,10 @@ if [ "${COMMIT_HOURS:-0}" -gt 0 ] && due commit "$COMMIT_HOURS"; then
 fi
 
 # The Kobo fetches by itself when its Wi-Fi comes on. The archive goes on a one-commit branch, replaced each time, so
-# the repository does not grow; the signed manifest in the channel repository pins its checksum.
-if [ -n "${KOBO_CHANNEL:-}" ] && changed kobo && due kobo "${KOBO_HOURS:-12}"; then
+# the repository does not grow. The signed list beside it names the archive and its checksum; both go up in one push.
+if [ -n "${KOBO_KEY:-}" ] && changed kobo && due kobo "${KOBO_HOURS:-12}"; then
   compact
-  # not "( ... ) && x": the shell ignores set -e there, and a failed upload must stop the manifest from being signed
+  # not "( ... ) && x": the shell ignores set -e there, and a failure here must not be recorded as done
   set +e
   (
     set -e
@@ -88,23 +87,16 @@ if [ -n "${KOBO_CHANNEL:-}" ] && changed kobo && due kobo "${KOBO_HOURS:-12}"; t
     raw=$(echo "$remote" | sed 's#^https://github.com/#https://raw.githubusercontent.com/#; s#\.git$##')/downloads
     mkdir -p "$state/downloads"
     tar --sort=name --owner=0 --group=0 --numeric-owner -C "$work" -czf "$state/downloads/$name-$version.tar.gz" "$name"
-    # keep the previous archive: a manifest cached on the way may still name it
+    # keep the previous archive: a list cached on the way may still name it
     ls -t "$state/downloads/$name"-*.tar.gz | tail -n +3 | xargs -r rm -f
     git init -q -b downloads "$work/branch"
     cp "$state/downloads/$name"-*.tar.gz "$work/branch/"
     echo "Built dictionary files, replaced at every release. Source and instructions are on the main branch." > "$work/branch/README.md"
+    tools/update_list.sh "$state/downloads/$name-$version.tar.gz" "$raw/$name-$version.tar.gz" "$version" \
+      "$KOBO_KEY" "$work/branch"
     hooks=$(git rev-parse --path-format=absolute --git-path hooks)
     (cd "$work/branch" && git config core.hooksPath "$hooks" && git add . && git commit -q -m "Dictionary files, $count entries" &&
       git push -q -f "$remote" downloads)
-    f=$state/downloads/$name-$version.tar.gz
-    cd "$KOBO_CHANNEL"
-    git fetch -q && git reset -q --hard '@{u}'
-    bash build/make-channel.sh --name "$name" --version "$version" --dest .adds/koreader/data/dict --out channel \
-      --key "$KOBO_KEY" --external-url "$raw/$name-$version.tar.gz" --external-sha256 "$(sha256sum "$f" | cut -c1-64)" \
-      --external-size "$(wc -c < "$f")" --external-top "$name" --needs-home
-    git commit -q -m "Channel: dictionary with $count entries" \
-      -m "Points the signed manifest at the current build of the Indic-English dictionary, which is still being drafted. Only the address, size and checksum of that component change." -- channel
-    git push -q
   )
   if [ $? = 0 ]; then done_ kobo; else failed=1; fi
   set -e

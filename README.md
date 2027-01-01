@@ -62,8 +62,8 @@ tools/install.sh build --koreader kobo                        # an e-reader reac
 ```
 
 To keep several readers current while entries are still being added, run `tools/release.sh` from a timer: it installs
-into GoldenDict, copies a compressed build to KOReader over SSH, and can publish to a signed
-[Kobo update channel](https://github.com/avikalpa/kobo-private-stack). Its settings are described at the top of the
+into GoldenDict, copies a compressed build to KOReader over SSH, and can publish a
+signed list a Kobo can check for updates, beside the files on the `downloads` branch. Its settings are described at the top of the
 script. The newest built files are on the [`downloads`](https://github.com/avikalpa/indic-english-dictionary/tree/downloads)
 branch; unpack the archive into KOReader's `data/dict/`, or into a folder GoldenDict scans.
 
